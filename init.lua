@@ -250,9 +250,9 @@ require('lazy').setup({
   {
     'NMAC427/guess-indent.nvim',
     opts = {
-      auto_cmd = true, -- Set to false to disable automatic execution
+      auto_cmd = true,               -- Set to false to disable automatic execution
       override_editorconfig = false, -- Set to true to override settings set by .editorconfig
-      filetype_exclude = { -- A list of filetypes for which the auto command gets disabled
+      filetype_exclude = {           -- A list of filetypes for which the auto command gets disabled
         'netrw',
         'tutor',
       },
@@ -268,7 +268,7 @@ require('lazy').setup({
         ['softtabstop'] = 4,
         ['shiftwidth'] = 2,
       },
-      on_space_options = { -- A table of vim options when spaces are detected
+      on_space_options = {        -- A table of vim options when spaces are detected
         ['expandtab'] = true,
         ['tabstop'] = 'detected', -- If the option value is 'detected', The value is set to the automatically detected indent size.
         ['softtabstop'] = 'detected',
@@ -326,7 +326,7 @@ require('lazy').setup({
   -- Then, because we use the `opts` key (recommended), the configuration runs
   -- after the plugin has been loaded as `require(MODULE).setup(opts)`.
 
-  { -- Useful plugin to show you pending keybinds.
+  {                     -- Useful plugin to show you pending keybinds.
     'folke/which-key.nvim',
     event = 'VimEnter', -- Sets the loading event to 'VimEnter'
     opts = {
@@ -407,7 +407,7 @@ require('lazy').setup({
       { 'nvim-telescope/telescope-ui-select.nvim' },
 
       -- Useful for getting pretty icons, but requires a Nerd Font.
-      { 'nvim-tree/nvim-web-devicons', enabled = vim.g.have_nerd_font },
+      { 'nvim-tree/nvim-web-devicons',            enabled = vim.g.have_nerd_font },
     },
     config = function()
       -- Telescope is a fuzzy finder that comes with a lot of different things that
@@ -515,7 +515,7 @@ require('lazy').setup({
       'WhoIsSethDaniel/mason-tool-installer.nvim',
 
       -- Useful status updates for LSP.
-      { 'j-hui/fidget.nvim', opts = {} },
+      { 'j-hui/fidget.nvim',    opts = {} },
 
       -- Allows extra capabilities provided by blink.cmp
       'saghen/blink.cmp',
@@ -980,7 +980,7 @@ require('lazy').setup({
   { -- Highlight, edit, and navigate code
     'nvim-treesitter/nvim-treesitter',
     build = ':TSUpdate',
-    main = 'nvim-treesitter.configs', -- Sets main module to use for opts
+    main = 'nvim-treesitter.config', -- Sets main module to use for opts
     -- [[ Configure Treesitter ]] See `:help nvim-treesitter`
     opts = {
       ensure_installed = { 'python', 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc', 'java', 'rust' },
