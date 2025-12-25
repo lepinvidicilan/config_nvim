@@ -9,6 +9,59 @@ return {
     name = 'catppuccin',
     priority = 1000,
   },
+  {
+    'dlyongemallo/valgrind.nvim',
+    config = true,
+    dependencies = {
+      {
+        'vhyrro/luarocks.nvim',
+        opts = {
+          rocks = { 'xml2lua' },
+        },
+      },
+    },
+  },
+  {
+    'wassup05/fortran.nvim',
+    lazy = true,
+    -- load the plugin when `ft` is fortran
+    ft = { 'fortran' },
+    opts = {
+      -- all your configuration options go here
+      server_opts = {
+        enabled = true,
+        path = 'fortls',
+        args = {
+          '--notify_init',
+          '--lowercase_intrinsics',
+          '--hover_signature',
+          '--hover_language=fortran',
+          '--use_signature_help',
+          '--enable_code_actions',
+        },
+        filetypes = { 'fortran' },
+        settings = {},
+      },
+
+      fpm_opts = {
+        enabled = true,
+        path = 'fpm',
+        args = {
+          -- fpm args go here exactly as you would pass them to fpm
+        },
+        terminal = true,
+      },
+
+      formatter_opts = {
+        enabled = true,
+        path = 'fprettify',
+        format_on_save = true,
+        args = {
+          -- fpretiffy args go here exactly as you would pass them to fprettify
+        },
+      },
+    },
+  },
   { 'ThePrimeagen/vim-be-good' },
   {
     'nvimtools/none-ls.nvim',
@@ -28,6 +81,8 @@ return {
           'prettier', -- ts/js formatter
           'eslint_d', -- ts/js linter
           'shfmt',
+          'clangd',
+          'clang-format',
           -- 'stylua',   -- lua formatter; Already installed via Mason
           'ruff', -- Python linter and formatter; Already installed via Mason
           'jdtls',
@@ -44,6 +99,7 @@ return {
         formatting.stylua,
         formatting.shfmt.with { args = { '-i', '4' } },
         formatting.terraform_fmt,
+        formatting.clang_format,
         null_ls.builtins.formatting.google_java_format,
         null_ls.builtins.diagnostics.checkstyle.with { extra_args = { '-c', '/google_checks.xml' } },
       }
