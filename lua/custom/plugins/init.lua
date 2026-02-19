@@ -10,17 +10,27 @@ return {
     priority = 1000,
   },
   {
-    'dlyongemallo/valgrind.nvim',
-    config = true,
-    dependencies = {
-      {
-        'vhyrro/luarocks.nvim',
-        opts = {
-          rocks = { 'xml2lua' },
-        },
-      },
-    },
+    'lervag/vimtex',
+    lazy = false,
+    init = function()
+      vim.g.vimtex_view_method = 'general'
+      vim.g.vimtex_format_enabled = true
+    end,
   },
+
+  { 'https://gitlab.com/HiPhish/rainbow-delimiters.nvim' },
+  -- {
+  --   'dlyongemallo/valgrind.nvim',
+  --   config = true,
+  --   dependencies = {
+  --     {
+  --       'vhyrro/luarocks.nvim',
+  --       opts = {
+  --         rocks = { 'xml2lua' },
+  --       },
+  --     },
+  --   },
+  -- },
   {
     'wassup05/fortran.nvim',
     lazy = true,
@@ -83,6 +93,7 @@ return {
           'shfmt',
           'clangd',
           'clang-format',
+          'ltex-ls-plus',
           -- 'stylua',   -- lua formatter; Already installed via Mason
           'ruff', -- Python linter and formatter; Already installed via Mason
           'jdtls',
@@ -152,7 +163,14 @@ return {
       },
     },
     -- DAP configuration
-    dap = {},
+    dap = {
+      adapter = function()
+        local extension_path = vim.env.HOME .. '/.vscode_oss/extensions/vadimcn.vscode-lldb-1.10.0/'
+        local codelldb_path = extension_path .. 'adapter/codelldb'
+        local liblldb_path = extension_path .. 'lldb/lib/liblldb'
+        return cfg.get_codelldb_adapter(codelldb_path, liblldb_path)
+      end,
+    },
   },
   {
     'chrisgrieser/nvim-lsp-endhints',

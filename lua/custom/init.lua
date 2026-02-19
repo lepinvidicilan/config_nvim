@@ -95,7 +95,7 @@ vim.lsp.config['pylsp'] = {
         pycodestyle = { enabled = false },
         autopep8 = { enabled = false },
         yapf = { enabled = false },
-        -- mccable = { enabled = false },
+        mccable = { enabled = false },
         pylsp_mypy = { enabled = false },
         pylsp_black = { enabled = false },
         pylsp_isort = { enabled = false },
@@ -120,4 +120,28 @@ require('lsp-endhints').setup {
     priority = 50,
   },
   autoEnableHints = true,
+}
+
+vim.g.rainbow_delimiters = {
+  strategy = {
+    [''] = 'rainbow-delimiters.strategy.global',
+    vim = 'rainbow-delimiters.strategy.local',
+  },
+  query = {
+    [''] = 'rainbow-delimiters',
+    lua = 'rainbow-blocks',
+  },
+  priority = {
+    [''] = 110,
+    lua = 210,
+  },
+  highlight = {
+    'RainbowDelimiterYellow',
+    'RainbowDelimiterRed',
+    -- 'RainbowDelimiterBlue',
+    -- 'RainbowDelimiterOrange',
+    -- 'RainbowDelimiterGreen',
+    'RainbowDelimiterViolet',
+    -- 'RainbowDelimiterCyan',
+  },
 }
