@@ -3,9 +3,9 @@ require 'custom.setup'
 local v = vim.api
 
 local function default_tab_indent()
-  v.nvim_command 'set tabstop=2'
-  v.nvim_command 'set shiftwidth=2'
-  v.nvim_command 'set softtabstop=2'
+  v.nvim_command 'set tabstop=4'
+  v.nvim_command 'set shiftwidth=4'
+  v.nvim_command 'set softtabstop=4'
   v.nvim_command 'set expandtab'
   v.nvim_command 'set smarttab'
 end
@@ -56,6 +56,9 @@ local function scandir(directory)
     if filename == 'pyproject.toml' then
       require 'custom.config.keymaps.python'
     end
+    if filename == 'Cargo.toml' then
+      require 'custom.config.keymaps.rust'
+    end
   end
   pfile:close()
   return t
@@ -73,6 +76,10 @@ function detect_ft()
 
   if ft == 'java' then
     require 'custom.config.keymaps.gradlew'
+  end
+
+  if ft == 'rust' or ft == 'rs' then
+    require 'custom.config.keymaps.rust'
   end
 end
 

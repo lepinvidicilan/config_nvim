@@ -10,6 +10,35 @@ return {
     priority = 1000,
   },
   {
+    'cordx56/rustowl',
+    version = '*', -- Latest stable version
+    build = 'cargo binstall rustowl',
+    lazy = false,  -- This plugin is already lazy
+    opts = {
+      auto_enable = false,
+      idle_time = 300,
+      highlight_style = 'underline',
+      colors = {
+        outlive = '#ff0000', -- Bright red for errors
+      },
+      client = {
+        on_attach = function(_, buffer)
+          vim.keymap.set('n', '<leader>ro', function()
+            require('rustowl').toggle(buffer)
+          end, { buffer = buffer, desc = 'Toggle RustOwl' })
+
+          vim.keymap.set('n', '<leader>re', function()
+            require('rustowl').enable(buffer)
+          end, { buffer = buffer, desc = 'Enable RustOwl' })
+
+          vim.keymap.set('n', '<leader>rd', function()
+            require('rustowl').disable(buffer)
+          end, { buffer = buffer, desc = 'Disable RustOwl' })
+        end,
+      },
+    },
+  },
+  {
     'lervag/vimtex',
     lazy = false,
     init = function()
@@ -107,6 +136,7 @@ return {
         require('none-ls.formatting.ruff').with { extra_args = { '--extend-select', 'I' } },
         require 'none-ls.formatting.ruff_format',
         formatting.prettier.with { filetypes = { 'html', 'json', 'yaml', 'markdown' } },
+        formatting.latexindent,
         formatting.stylua,
         formatting.shfmt.with { args = { '-i', '4' } },
         formatting.terraform_fmt,
